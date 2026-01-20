@@ -16,33 +16,28 @@
 #define __BOOL_H__
 
 /* define boolean type */
-#ifdef BOOL
-#undef BOOL
-#endif
-
-#ifdef TRUE
-#undef TRUE
-#endif
-
-#ifdef FALSE
-#undef FALSE
-#endif
-
-
 #ifndef  _MSC_VER
+#ifndef BOOL
 typedef enum
 {
     FALSE = 0,
     TRUE = 1
 } BOOL;
+#endif
 
 #else
 /* Please notice that BOOL is defined in <windef.h> */
 /* BUT windef.h includes all others windows include */
 /* it is better to redefine as */
+#ifndef BOOL
 typedef int BOOL;
+#endif
+#ifndef FALSE
 #define FALSE 0
+#endif
+#ifndef TRUE
 #define TRUE 1
+#endif
 
 #endif
 /* converts BOOL to bool */
