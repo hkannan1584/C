@@ -81,7 +81,12 @@ int main()
      * socket. Specifying a protocol of 0 causes socket() to use an unspecified
      * default protocol appropriate for the requested socket type.
      */
-    if ((sockfd = socket(AF_INET, SOCK_STREAM, 0)) < 0)
+    sockfd = socket(AF_INET, SOCK_STREAM, 0);
+#ifdef _WIN32
+    if (sockfd == INVALID_SOCKET)
+#else
+    if (sockfd < 0)
+#endif
     {
         error();
     }

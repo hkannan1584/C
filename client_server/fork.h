@@ -251,9 +251,9 @@ int fork(void)
     and Rsp respectively.
     */
 #if _WIN64
-    context.Rip = (ULONG)child_entry;
+    context.Rip = (ULONG_PTR)&child_entry;
 #else
-    context.Eip = (ULONG)child_entry;
+    context.Eip = (ULONG)(ULONG_PTR)&child_entry;
 #endif
 
 #if _WIN64
@@ -291,7 +291,7 @@ int fork(void)
     ZwClose(hProcess);
 
     /* exit with child's pid */
-    return (int)cid.UniqueProcess;
+    return (int)(ULONG_PTR)cid.UniqueProcess;
 }
 
 #endif /* __FORK_H__ */
